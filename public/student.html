@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作品评阅台 · 学生端</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/layout.css">
+  <script type="module" src="/student.js"></script>
+</head>
+<body class="student">
+  <header class="student-top">
+    <div class="student-top-inner">
+      <a class="brand" href="#" aria-label="作品评阅台首页"><span class="brand-icon" data-icon="aperture"></span><span>作品评阅台<small>学生端</small></span></a>
+      <nav class="student-nav" aria-label="学生端导航"><button type="button" class="selected" id="submitTab" aria-pressed="true"><span data-icon="upload"></span>提交作品</button><button type="button" id="resultsTab" aria-pressed="false"><span data-icon="file"></span>我的结果</button><button type="button" id="classTab" aria-pressed="false"><span data-icon="layers"></span>课堂互动</button></nav>
+    </div>
+  </header>
+  <main class="student-content">
+    <section id="submitPanel">
+      <div class="hero student-hero">
+        <div class="hero-copy">
+          <div class="hero-label"><span data-icon="layers"></span><span id="studentClass">Photoshop 课堂</span><span id="studentState" class="pill on-dark">等待作业</span></div>
+          <h1 id="studentTitle">提交课堂作品</h1>
+          <p id="studentIntro">教师开放作业后，可在此上传图片。</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+      </div>
+      <p id="studentError" class="error" role="alert" hidden></p>
+      <div id="waiting" class="panel empty">
+        <span data-icon="image"></span><h2>等待教师开放作业</h2><p>开放后会自动显示提交表。</p>
+        <button class="button secondary" id="refreshAssignment" type="button"><span data-icon="refresh"></span>刷新作业</button>
+      </div>
+      <div id="submitColumns" class="student-columns" hidden>
+        <form id="submitForm" class="panel student-form">
+          <header><h2>作品提交</h2><p>每个学号在本次作业可提交一份作品。</p></header>
+          <div class="form-grid">
+            <label>姓名<input name="name" maxlength="32" autocomplete="name" placeholder="你的姓名" required></label>
+            <label>学号<input name="student" maxlength="32" autocomplete="off" placeholder="你的学号" required></label>
+            <label class="full">作品名称<input name="title" maxlength="72" placeholder="为作品填写名称"></label>
+            <label class="full" id="noteField">创作说明（选填）<textarea name="note" maxlength="350" rows="3" placeholder="简述你的主题、用色或修图思路"></textarea></label>
+          </div>
+          <label class="drop-zone" id="dropZone">
+            <input name="image" type="file" accept="image/jpeg,image/png" aria-label="选择作品图片" aria-describedby="fileHint">
+            <img id="uploadPreview" alt="待提交图片预览" hidden>
+            <span class="drop-placeholder" id="dropPlaceholder"><span data-icon="upload"></span><strong>选择图片或拖到这里</strong><small id="fileHint">JPG / PNG，最大 20 MB</small></span>
+          </label>
+          <div class="selected-file" id="selectedFile" hidden><span id="fileName"></span><button class="button small secondary" id="removeFile" type="button">移除</button></div>
+          <div class="checks"><label><input type="checkbox" name="remember"> 在此浏览器记住查询码（仅个人设备）</label></div>
+          <p id="formError" class="error" role="alert" hidden></p>
+          <button class="button primary" id="submitWork" type="submit"><span data-icon="upload"></span>提交作品</button>
+        </form>
+        <aside id="requirements" class="panel requirements"></aside>
+      </div>
+    </section>
+    <section id="resultPanel" hidden aria-labelledby="resultsTitle">
+      <header class="results-head"><h1 id="resultsTitle">我的结果</h1><p>凭查询码查看你的作品和教师评语。</p></header>
+      <div class="student-columns result-columns">
+        <div id="report" class="panel report" aria-live="polite"><div class="empty"><span data-icon="file"></span><h2>查看评阅报告</h2><p>选择一条提交记录，或输入查询码。</p></div></div>
+        <aside class="panel result-sidebar">
+          <h2>查询提交</h2>
+          <form id="lookupForm">
+            <label>查询码<input name="receipt" maxlength="32" minlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="提交后生成的查询码" required></label>
+            <div class="checks"><label><input type="checkbox" name="remember"> 在此浏览器记住查询码（仅个人设备）</label></div>
+            <button class="button secondary" type="submit"><span data-icon="search"></span>查询</button>
+          </form>
+          <p id="resultError" class="error" role="alert" hidden></p>
+          <div id="historyBlock" hidden><h3>查询记录</h3><div id="history"></div><button class="button secondary small" type="button" id="clearHistory">清除查询记录</button></div>
+        </aside>
+      </div>
+    </section>
+    <section id="classPanel" hidden>
+      <header class="results-head"><h1>课堂互动</h1><p>参加课前讨论，浏览教师选出的作品，按教师要求互评。</p></header>
+      <div id="studentClassroom" class="panel class-module"></div>
+    </section>
+    <footer class="workspace-foot">作品评阅台 <span>Photoshop 课堂</span></footer>
+  </main>
+  <p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作品评阅台 · 教师端</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/layout.css">
+  <script type="module" src="/teacher.js"></script>
+</head>
+<body class="teacher">
+  <aside class="rail">
+    <a class="brand" href="/" aria-label="作品评阅台首页"><span class="brand-icon" data-icon="aperture"></span><span>作品评阅台<small>教师工作台</small></span></a>
+    <nav aria-label="工作台导航">
+      <a class="rail-link current" href="#overview" data-nav="overview"><span data-icon="grid"></span>班级概览</a>
+      <a class="rail-link" href="#gallery" data-nav="gallery"><span data-icon="image"></span>作品图谱</a>
+      <a class="rail-link" href="#settings" data-nav="settings"><span data-icon="sliders"></span>作业设置</a>
+      <a class="rail-link" href="#classroom" data-nav="classroom"><span data-icon="layers"></span>课堂互动</a>
+    </nav>
+    <div class="rail-foot"><span class="online-dot"></span><span>局域网课堂<small>作品保存在教师电脑</small></span></div>
+  </aside>
+  <main class="workspace">
+    <header class="toolbar">
+      <div class="toolbar-context">教师工作台 <span aria-hidden="true">/</span> <strong id="breadcrumb">班级概览</strong></div>
+      <div class="actions">
+        <label class="sr-only" for="taskSelect">切换作业</label>
+        <select id="taskSelect" hidden></select>
+        <button class="button primary" id="newTask" type="button"><span data-icon="plus"></span>新建作业</button>
+      </div>
+    </header>
+    <div class="content">
+      <p class="error" id="boardError" role="alert" hidden></p>
+      <section id="overview" aria-labelledby="taskTitle">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="hero-label"><span data-icon="layers"></span><span id="className">Photoshop 课堂</span><span id="taskState" class="pill on-dark">未创建作业</span></div>
+            <h1 id="taskTitle">班级作品评阅</h1>
+            <p id="taskIntro">创建作业并设置评分标准，然后将提交地址发给学生。</p>
+            <div class="actions hero-actions">
+              <button class="button light" id="receive" type="button"><span data-icon="plus"></span>创建第一项作业</button>
+              <button class="button glass" id="share" type="button" hidden><span data-icon="link"></span>学生入口</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+        </div>
+        <div id="stats" class="stats" aria-label="班级统计"></div>
+        <div class="chart-row">
+          <section class="panel chart-panel" aria-labelledby="distributionTitle">
+            <header><h2 id="distributionTitle">成绩分布</h2><span>按总分分段</span></header>
+            <div id="distribution" class="distribution"></div>
+          </section>
+          <section class="panel chart-panel" aria-labelledby="dimensionTitle">
+            <header><h2 id="dimensionTitle">各项平均分</h2><span>按各项满分计算</span></header>
+            <div id="dimensions" class="dimensions"></div>
+          </section>
+        </div>
+      </section>
+      <section class="section" id="gallery" aria-labelledby="galleryTitle">
+        <div class="section-head">
+          <div><h2 id="galleryTitle">作品图谱</h2><p id="workCount">在这里查看和评阅学生作品。</p></div>
+          <div class="actions">
+            <button class="button secondary" id="export" type="button" disabled><span data-icon="download"></span>导出成绩</button>
+            <button class="button primary" id="batch" type="button" disabled><span data-icon="check"></span>批量发布</button>
+          </div>
+        </div>
+        <div class="panel gallery-panel">
+          <div class="gallery-tools">
+            <div class="segments" id="statusFilters" aria-label="按状态筛选">
+              <button type="button" class="selected" data-filter="all" aria-pressed="true">全部</button>
+              <button type="button" data-filter="pending" aria-pressed="false">待评阅</button>
+              <button type="button" data-filter="reviewed" aria-pressed="false">待发布</button>
+              <button type="button" data-filter="published" aria-pressed="false">已发布</button>
+            </div>
+            <div class="actions">
+              <label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="搜索作品" placeholder="姓名、学号或作品名"></label>
+              <select id="sort" aria-label="作品排序"><option value="recent">最新提交</option><option value="score">总分从高到低</option><option value="student">按学号</option></select>
+            </div>
+          </div>
+          <div id="works" class="works"></div>
+        </div>
+      </section>
+      <section class="section" id="settings" aria-labelledby="settingsTitle">
+        <div class="section-head"><div><h2 id="settingsTitle">作业设置</h2><p>查看本次提交要求、评分标准和发布方式。</p></div></div>
+        <div id="settingsBody" class="panel settings-body"></div>
+      </section>
+      <section class="section" id="classroom">
+        <div class="section-head"><div><h2>课堂互动</h2><p>课前讨论、匿名作品展和改稿进度。</p></div></div>
+        <div id="preclassBoard" class="panel class-module" hidden></div>
+        <div id="teacherClassroom" class="panel class-module"></div>
+      </section>
+      <footer class="workspace-foot">作品评阅台 <span>Photoshop 课堂</span></footer>
+    </div>
+  </main>
+
+  <dialog id="setupDialog" class="dialog">
+    <form id="setupForm">
+      <header class="dialog-head"><div><h2 id="setupTitle">新建作业</h2><p>保存设置后，可从首页开始接收作品。</p></div><button type="button" class="icon-button" data-close aria-label="关闭"><span data-icon="close"></span></button></header>
+      <div class="dialog-body">
+        <div class="template-actions actions">
+          <select id="templatePreset" aria-label="作业模板"><option value="">选择作业模板</option></select>
+          <button type="button" class="button secondary small" id="importTemplate">导入模板</button>
+          <button type="button" class="button secondary small" id="exportTemplate">导出模板</button>
+          <button type="button" class="button secondary small" id="prepPrompt">复制 AI 备课提示词</button>
+          <input type="file" id="templateFile" accept=".json,application/json" hidden>
+        </div>
+        <div class="form-grid">
+          <label>作业名称<input name="title" maxlength="70" required placeholder="例如 光影与色彩练习"></label>
+          <label>班级<input name="group" maxlength="45" required placeholder="例如 数字媒体 1 班"></label>
+          <label>作业类别<select name="phase"><option value="class">课堂作品</option><option value="preclass">课前作业</option></select></label>
+          <label class="full">学生提示<textarea name="prompt" rows="3" maxlength="2000" placeholder="写明主题、提交要求和需要注意的地方"></textarea></label>
+          <label class="full">作品保存目录<input name="storage" maxlength="500" placeholder="留空使用项目默认目录"><small>填写教师电脑上的完整路径。系统会在此目录下为作业建立独立文件夹。</small></label>
+        </div>
+        <fieldset class="form-section"><legend>提交内容</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="jpg" checked> 允许 JPG / JPEG</label>
+            <label><input type="checkbox" name="png" checked> 允许 PNG</label>
+            <label><input type="checkbox" name="titleRequired" checked> 必填作品名称</label>
+            <label><input type="checkbox" name="noteEnabled" checked> 收集创作说明</label>
+          </div>
+        </fieldset>
+        <fieldset class="form-section"><legend>过程性检查</legend>
+          <div class="form-grid">
+            <label>最低宽度（像素）<input type="number" name="minWidth" min="0" max="15000" required><small>0 表示不限。</small></label>
+            <label>最低高度（像素）<input type="number" name="minHeight" min="0" max="15000" required><small>0 表示不限。</small></label>
+          </div>
+          <div class="checks"><label><input type="checkbox" name="transparency"> 检查 PNG 是否含透明像素</label></div>
+          <small>检查结果会随评阅报告展示，教师可按评分标准给分。</small>
+        </fieldset>
+        <fieldset class="form-section"><legend>评分标准</legend>
+          <div id="rubricRows" class="rubric-rows"></div>
+          <div class="rubric-tools"><button class="button secondary" id="addRubric" type="button"><span data-icon="plus"></span>添加评分项</button><strong id="rubricTotal"></strong></div>
+        </fieldset>
+        <div class="form-grid form-section">
+          <label>达标线（满分 100）<input type="number" name="threshold" min="0" max="100" required></label>
+          <label>发布方式<select name="mode"><option value="manual">教师确认后发布</option><option value="auto">保存评分时自动发布</option></select></label>
+        </div>
+        <p class="error" id="setupError" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-foot"><button class="button secondary" type="button" data-close>取消</button><button class="button primary" type="submit">保存作业</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="shareDialog" class="dialog compact">
+    <header class="dialog-head"><div><h2>学生入口</h2><p>发送作业链接给与教师电脑同一局域网的学生。</p></div><button type="button" class="icon-button" data-close aria-label="关闭"><span data-icon="close"></span></button></header>
+    <div class="dialog-body" id="shareLinks"></div>
+  </dialog>
+
+  <dialog id="reviewDialog" class="dialog review-dialog">
+    <form id="reviewForm">
+      <header class="dialog-head"><div><h2 id="reviewTitle">作品详情</h2><p id="reviewMeta"></p></div><button type="button" class="icon-button" data-close aria-label="关闭"><span data-icon="close"></span></button></header>
+      <div class="dialog-body review-body">
+        <div class="image-column">
+          <a id="reviewImageLink" class="review-image" target="_blank" rel="noopener"><img id="reviewImage" alt="学生作品原图"></a>
+          <div id="fileFacts"></div>
+          <div id="reviewExtras" class="class-module"></div>
+        </div>
+        <div class="score-column">
+          <div class="review-total"><div><span>当前总分</span><strong id="reviewTotal">—</strong></div><span id="reviewState" class="pill"></span></div>
+          <div id="reviewRows" class="review-rows"></div>
+          <label>整体评语<textarea name="summary" rows="3" maxlength="1200" placeholder="写下作品亮点和接下来可改进的地方"></textarea></label>
+          <label id="reflectionField" hidden>反光控制（教师观察）<select name="reflection"><option value="unchecked">未检查</option><option value="pass">通过</option><option value="fail">未通过</option></select></label>
+          <p class="error" id="reviewError" role="alert" hidden></p>
+        </div>
+      </div>
+      <footer class="dialog-foot" id="reviewActions">
+        <button class="button secondary" type="button" data-close>关闭</button>
+        <button class="button secondary" type="submit" value="draft" id="saveDraft">保存评分</button>
+        <button class="button primary" type="submit" value="publish" id="savePublish">确认并发布</button>
+      </footer>
+    </form>
+  </dialog>
+  <p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>
