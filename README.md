@@ -4,7 +4,7 @@
 
 - [安装手册](手册/安装手册.pdf) · [使用手册](手册/使用手册.pdf) · [维护手册](手册/维护手册.pdf)
 - [教师端演示](演示/教师端-操作演示.mp4) · [学生端演示](演示/学生端-操作演示.mp4) · [中文字幕](演示)
-- [版本更新说明](CHANGELOG.md) · [Windows x64 完整交付包](https://github.com/HanYi-Wu/ps-work-review/releases/latest)
+- [版本更新说明](CHANGELOG.md) · [Windows x64 安装包](https://github.com/HanYi-Wu/ps-work-review/releases/latest)
 
 用于中职 Photoshop 与游戏美术课堂的作业收取、分项评阅和多轮改稿。教师按项给分，系统汇总班级数据、生成个人报告。原图、缩略图和成绩均保存在教师电脑。
 
